@@ -53,6 +53,9 @@ section .btn{text-align:center}
 .note span{display:block}
 .note strong{display:block;font-weight:400;font-size:24px}
 #sky{padding-inline:8px}#sky div{gap:6px}#sky a{flex:1 0 auto;white-space:nowrap;font-size:11px}
+/* each sentence starts on its own line */
+main h1,main h2,main p,main p small,.note span{white-space:pre-line}
+@media(max-width:420px){section{padding-inline:18px}section p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -61,16 +64,16 @@ section .btn{text-align:center}
 <main>
 <section id="hello" data-bg="#fbe3c8" data-fg="#33241c">
   <h1 data-en="Hi, I'm Nate.">Chào, mình là Nate.</h1>
-  <p data-en="Nghia, Nathan or Nate, call me whatever feels easy. To me, the nicest way to get to know someone is to see what their day looks like.">Nghĩa, Nathan hay Nate đều được, bạn gọi sao tiện thì gọi. Theo mình, muốn hiểu một người thì dễ nhất là xem một ngày của họ có gì.</p>
+  <p data-en="Nghia, Nathan or Nate, call me whatever feels easy.&#10;To me, the nicest way to get to know someone is to see what their day looks like.">Nghĩa, Nathan hay Nate đều được, bạn gọi sao tiện thì gọi.&#10;Theo mình, muốn hiểu một người thì dễ nhất là xem một ngày của họ có gì.</p>
   <a class="btn" href="#fitness" data-en="Come along ↓">Đi cùng mình ↓</a>
 </section>
 
 <section id="fitness" data-bg="#d9ecd0" data-fg="#1f3322">
   <span class="time" data-en="Morning">Buổi sáng</span>
   <h2 data-en="Breathe first, lift later.">Hít thở trước, tạ tính sau.</h2>
-  <p data-en="I coach people one to one. I'd like training to be something you enjoy, not one more burden.">Mình đồng hành tập luyện 1-1. Mình mong việc tập là niềm vui, chứ không phải thêm một gánh nặng cho bạn.</p>
+  <p data-en="I coach people one to one.&#10;I'd like training to be something you enjoy, not one more burden.">Mình đồng hành tập luyện 1-1.&#10;Mình mong việc tập là niềm vui, chứ không phải thêm một gánh nặng cho bạn.</p>
   <button id="breath" aria-pressed="false" data-en="Tap to breathe">Chạm để thở</button>
-  <p data-en="Try the Macro Nutrition calculator on my website to plan your meals accurately and healthily. With good health, you can do anything.">Bạn dùng thử bảng tính Macro Nutrition trên website của mình để ăn uống cho thật chính xác và khoẻ mạnh nhé. Có sức khoẻ sẽ có khả năng làm được mọi thứ.</p>
+  <p data-en="Try the Macro Nutrition calculator on my website to plan your meals accurately and healthily.&#10;With good health, you can do anything.">Bạn dùng thử bảng tính Macro Nutrition trên website của mình để ăn uống cho thật chính xác và khoẻ mạnh nhé.&#10;Có sức khoẻ sẽ có khả năng làm được mọi thứ.</p>
   <div class="row">
     <a class="btn" href="https://www.nvp.fitness/#macro-section" target="_blank" rel="noopener" data-en="Calculate your macros ↗">Tính Macro của bạn ↗</a>
     <a class="btn" href="https://www.nvp.fitness" target="_blank" rel="noopener">nvp.fitness ↗</a>
@@ -81,39 +84,39 @@ section .btn{text-align:center}
   <span class="time" data-en="Noon">Buổi trưa</span>
   <span class="soon">Coming soon</span>
   <h2>ne'hub Co‑working Space</h2>
-  <p data-en="A place to sit down and work, right next to The Core.">Một chỗ để bạn ngồi xuống làm việc, ngay cạnh The Core.</p>
+  <p data-en="A place to sit down and work, right next to The Core.">Một chỗ để bạn ngồi xuống làm việc, ngay cạnh The Core.</p>
   <p><b data-en="Opening hours: 8am to 8pm">Giờ mở cửa: 8:00 – 20:00</b></p>
-  <p data-en="Hope to see you all as soon as possible.">Hẹn mọi người một ngày sớm nhất.</p>
+  <p data-en="Hope to see you all as soon as possible.">Hẹn mọi người một ngày sớm nhất.</p>
   <a class="btn" href="https://nehub-thecore.vercel.app" target="_blank" rel="noopener" data-en="Take a peek ↗">Ghé xem trước ↗</a>
 </section>
 
 <section id="app" data-bg="#f6dc9c" data-fg="#3a2a0c">
   <span class="time" data-en="Afternoon">Buổi chiều</span>
   <h2 data-en="Sport is more fun together.">Chơi thể thao, có hội mới vui.</h2>
-  <p data-en="I co-founded DonCourt with others. If you love sport and community the way I do, download it and give it a try.">Mình là co-founder của DonCourt. Nếu bạn cũng là người yêu thể thao và cộng đồng như mình, tải về trải nghiệm thử nhé.</p>
+  <p data-en="I co-founded DonCourt with others.&#10;If you love sport and community the way I do, download it and give it a try.">Mình là co-founder của DonCourt.&#10;Nếu bạn cũng là người yêu thể thao và cộng đồng như mình, tải về trải nghiệm thử nhé.</p>
   <div class="row">
     <a class="btn store" href="https://apps.apple.com/vn/iphone/search?term=DonCourt" target="_blank" rel="noopener"><small data-en="Download for iOS">Tải cho iOS</small>App Store ↗</a>
     <a class="btn store" href="https://play.google.com/store/search?q=DonCourt&amp;c=apps" target="_blank" rel="noopener"><small data-en="Download for Android">Tải cho Android</small>Google Play ↗</a>
   </div>
-  <p><small data-en="I also build custom web apps. Got a rough idea? Tell me, we'll figure it out together.">Mình cũng làm web app theo nhu cầu riêng. Có ý tưởng còn dang dở? Cứ kể, mình cùng gỡ.</small></p>
+  <p><small data-en="I also build custom web apps.&#10;Got a rough idea?&#10;Tell me, we'll figure it out together.">Mình cũng làm web app theo nhu cầu riêng.&#10;Có ý tưởng còn dang dở?&#10;Cứ kể, mình cùng gỡ.</small></p>
 </section>
 
 <section id="events" data-bg="#c2503a" data-fg="#fff3e6">
   <span class="time" data-en="Sunset">Hoàng hôn</span>
   <h2 data-en="Put a record on.">Đặt một chiếc đĩa lên.</h2>
-  <p data-en="With the 22 Entertainment crew, I help bring music and people together in Ham Tien, Mui Ne.">Cùng anh em 22 Entertainment, mình góp tay đưa âm nhạc và mọi người lại gần nhau ở Hàm Tiến, Mũi Né.</p>
+  <p data-en="With the 22 Entertainment crew, I help bring music and people together in Ham Tien, Mui Ne.">Cùng anh em 22 Entertainment, mình góp tay đưa âm nhạc và mọi người lại gần nhau ở Hàm Tiến, Mũi Né.</p>
   <button id="disc" aria-pressed="false" aria-label="Quay đĩa / Spin"></button>
   <a class="btn" href="https://22ent.vercel.app" target="_blank" rel="noopener">22ent.vercel.app ↗</a>
 </section>
 
 <section id="fnb" data-bg="#122419" data-fg="#f1e6cc">
   <span class="time" data-en="Night">Về đêm</span>
-  <h2 data-en="A cocktail, and a quiet corner.">Một ly cocktail, một góc đủ riêng.</h2>
-  <p data-en="Come to The Core for the cocktails, and stay for a place discreet enough to talk business, or simply share the stories of your life. Polite, private, yet warm and sweet.">Mời bạn ghé The Core, không chỉ để uống cocktail. Đây còn là nơi đủ kín đáo để bàn công việc, hay đơn giản là kể nhau nghe chuyện đời của mỗi người. Lịch sự, riêng tư mà vẫn ấm cúng và ngọt ngào.</p>
-  <p><small data-en="The little door is next to ne'hub. Knock three times.">Cánh cửa nhỏ nằm cạnh ne'hub. Gõ ba cái nhé.</small></p>
+  <h2 data-en="A cocktail, and a quiet corner.">Một ly cocktail, một góc đủ riêng.</h2>
+  <p data-en="Come to The Core for the cocktails, and stay for a place discreet enough to talk business, or simply share the stories of your life.&#10;Polite, private, yet warm and sweet.">Mời bạn ghé The Core, không chỉ để uống cocktail.&#10;Đây còn là nơi đủ kín đáo để bàn công việc, hay đơn giản là kể nhau nghe chuyện đời của mỗi người.&#10;Lịch sự, riêng tư mà vẫn ấm cúng và ngọt ngào.</p>
+  <p><small data-en="The little door is next to ne'hub.&#10;Knock three times.">Cánh cửa nhỏ nằm cạnh ne'hub.&#10;Gõ ba cái nhé.</small></p>
   <button id="door" aria-live="polite">cốc cốc</button>
   <div id="inside" hidden>
-    <p data-en="Welcome in. The Core opens 20:00 to 02:00.">Mời vào. The Core mở từ 20:00 đến 02:00.</p>
+    <p data-en="Welcome in.&#10;The Core opens 20:00 to 02:00.">Mời vào.&#10;The Core mở từ 20:00 đến 02:00.</p>
   </div>
   <div class="row">
     <a class="btn" href="https://the-core-speakeasy.vercel.app" target="_blank" rel="noopener">The Core ↗</a>
@@ -121,12 +124,12 @@ section .btn{text-align:center}
 </section>
 
 <section id="bye" data-bg="#0d1024" data-fg="#e8e9fb">
-  <h2 data-en="That's a day. Thanks for coming along.">Hết một ngày. Cảm ơn bạn đã đi cùng.</h2>
+  <h2 data-en="That's a day.&#10;Thanks for coming along.">Hết một ngày.&#10;Cảm ơn bạn đã đi cùng.</h2>
   <div class="note">
     <strong>Vũ Đức Nghĩa</strong>
     <span>Nathan Vu · Nate</span>
     <span data-en="Born 30 November 1997, Vietnam">Sinh ngày 30/11/1997, người Việt Nam</span>
-    <span data-en="Still learning, happy to meet you.">Vẫn đang học thêm mỗi ngày. Rất vui được gặp bạn.</span>
+    <span data-en="Still learning, happy to meet you.">Vẫn đang học thêm mỗi ngày.&#10;Rất vui được gặp bạn.</span>
   </div>
   <div class="row">
     <a class="btn" href="https://zalo.me/0358913420" target="_blank" rel="noopener">Zalo 0358 913 420</a>
