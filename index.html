@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Một ngày cùng Nate</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbe3c8;--fg:#33241c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.7 'Be Vietnam Pro',system-ui,sans-serif;transition:background .8s,color .4s;padding-bottom:90px}
+a,button{color:inherit;font:inherit}
+button{cursor:pointer;background:none;border:0}
+section{min-height:100svh;max-width:620px;margin:auto;padding:80px 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+h1,h2{font-family:'Patrick Hand',cursive;font-weight:400;line-height:1.3}
+h1{font-size:clamp(40px,9vw,64px)}h2{font-size:clamp(32px,7vw,46px)}
+.time{font-family:'Patrick Hand',cursive;font-size:22px;opacity:.75}
+.btn{display:inline-block;border:1.5px solid currentColor;border-radius:99px;padding:9px 18px;text-decoration:none;font-size:14px;font-weight:500}
+a.btn:hover,button.btn:hover{background:var(--fg);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+small{opacity:.75}
+.btn.store{border-radius:14px;min-width:150px}.store small{display:block;font-size:11px}
+#lang,#lang:hover,button.btn#lang:hover{position:fixed;top:14px;right:14px;z-index:5;background:#fff;color:#1c1c1c;border-color:#1c1c1c;box-shadow:0 2px 10px #0004;min-width:52px}
+#breath{width:150px;height:150px;border-radius:50%;border:1.5px solid;align-self:center}
+#breath.on{animation:br 8s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.35);background:rgba(255,255,255,.55)}}
+#disc{width:170px;height:170px;border-radius:50%;align-self:center;background:radial-gradient(circle,#ffb25c 0 22%,transparent 23%),repeating-radial-gradient(circle,#181010 0 3px,#33262a 4px 5px);position:relative}
+#disc:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;top:42px;left:80px}
+#disc.on{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+#door{align-self:center;width:150px;height:210px;border-radius:75px 75px 4px 4px;background:#6b4528;border:6px solid #3d2616;color:#f3dfb8;font-family:'Patrick Hand',cursive;font-size:20px;transition:.5s}
+#door.knock{animation:kn .25s}
+@keyframes kn{50%{transform:translateX(5px)}}
+#door.open{background:#f2b65a;color:#2a1708;box-shadow:0 0 70px #f2b65a}
+#inside[hidden]{display:none}
+.note{background:#fffaf0;color:#33241c;padding:22px 24px;border-radius:4px;transform:rotate(-1.5deg);box-shadow:0 10px 30px #0005;font-family:'Patrick Hand',cursive;font-size:21px;width:100%}
+#sky{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid #8884;padding:8px 18px 12px;z-index:4}
+#sky div{max-width:620px;margin:auto;display:flex;justify-content:space-between}
+#sky a{text-decoration:none;font-size:12px;text-align:center;opacity:.5;flex:1}
+#sky a b{display:block;font-size:22px;font-weight:400;transition:.3s}
+#sky a.on{opacity:1}#sky a.on b{transform:translateY(-4px) scale(1.25)}
+.soon{border:1.5px dashed;border-radius:6px;padding:2px 12px;font-size:13px;font-weight:700;transform:rotate(-2deg)}
+/* one alignment system for all body text */
+section{align-items:center;text-align:center;gap:16px;padding:76px 24px 40px}
+section h1,section h2{max-width:16em;text-wrap:balance}
+section p{max-width:34em;text-wrap:balance}
+section p small{display:block;font-size:14px;line-height:1.7}
+.time{line-height:1.2;margin-bottom:-6px}
+.row{justify-content:center}
+section .btn{text-align:center}
+.note{text-align:center;max-width:420px;line-height:1.6;padding:24px 20px;text-wrap:balance}
+.note span{display:block}
+.note strong{display:block;font-weight:400;font-size:24px}
+#sky{padding-inline:8px}#sky div{gap:6px}#sky a{flex:1 0 auto;white-space:nowrap;font-size:11px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button id="lang" class="btn">EN</button>
+<main>
+<section id="hello" data-bg="#fbe3c8" data-fg="#33241c">
+  <h1 data-en="Hi, I'm Nate.">Chào, mình là Nate.</h1>
+  <p data-en="Nghia, Nathan or Nate, call me whatever feels easy. To me, the nicest way to get to know someone is to see what their day looks like.">Nghĩa, Nathan hay Nate đều được, bạn gọi sao tiện thì gọi. Theo mình, muốn hiểu một người thì dễ nhất là xem một ngày của họ có gì.</p>
+  <a class="btn" href="#fitness" data-en="Come along ↓">Đi cùng mình ↓</a>
+</section>
+
+<section id="fitness" data-bg="#d9ecd0" data-fg="#1f3322">
+  <span class="time" data-en="Morning">Buổi sáng</span>
+  <h2 data-en="Breathe first, lift later.">Hít thở trước, tạ tính sau.</h2>
+  <p data-en="I coach people one to one. I'd like training to be something you enjoy, not one more burden.">Mình đồng hành tập luyện 1-1. Mình mong việc tập là niềm vui, chứ không phải thêm một gánh nặng cho bạn.</p>
+  <button id="breath" aria-pressed="false" data-en="Tap to breathe">Chạm để thở</button>
+  <p data-en="Try the Macro Nutrition calculator on my website to plan your meals accurately and healthily. With good health, you can do anything.">Bạn dùng thử bảng tính Macro Nutrition trên website của mình để ăn uống cho thật chính xác và khoẻ mạnh nhé. Có sức khoẻ sẽ có khả năng làm được mọi thứ.</p>
+  <div class="row">
+    <a class="btn" href="https://www.nvp.fitness/#macro-section" target="_blank" rel="noopener" data-en="Calculate your macros ↗">Tính Macro của bạn ↗</a>
+    <a class="btn" href="https://www.nvp.fitness" target="_blank" rel="noopener">nvp.fitness ↗</a>
+  </div>
+</section>
+
+<section id="nehub" data-bg="#cfe4f7" data-fg="#172a40">
+  <span class="time" data-en="Noon">Buổi trưa</span>
+  <span class="soon">Coming soon</span>
+  <h2>ne'hub Co‑working Space</h2>
+  <p data-en="A place to sit down and work, right next to The Core.">Một chỗ để bạn ngồi xuống làm việc, ngay cạnh The Core.</p>
+  <p><b data-en="Opening hours: 8am to 8pm">Giờ mở cửa: 8:00 – 20:00</b></p>
+  <p data-en="Hope to see you all as soon as possible.">Hẹn mọi người một ngày sớm nhất.</p>
+  <a class="btn" href="https://nehub-thecore.vercel.app" target="_blank" rel="noopener" data-en="Take a peek ↗">Ghé xem trước ↗</a>
+</section>
+
+<section id="app" data-bg="#f6dc9c" data-fg="#3a2a0c">
+  <span class="time" data-en="Afternoon">Buổi chiều</span>
+  <h2 data-en="Sport is more fun together.">Chơi thể thao, có hội mới vui.</h2>
+  <p data-en="I co-founded DonCourt with others. If you love sport and community the way I do, download it and give it a try.">Mình là co-founder của DonCourt. Nếu bạn cũng là người yêu thể thao và cộng đồng như mình, tải về trải nghiệm thử nhé.</p>
+  <div class="row">
+    <a class="btn store" href="https://apps.apple.com/vn/iphone/search?term=DonCourt" target="_blank" rel="noopener"><small data-en="Download for iOS">Tải cho iOS</small>App Store ↗</a>
+    <a class="btn store" href="https://play.google.com/store/search?q=DonCourt&amp;c=apps" target="_blank" rel="noopener"><small data-en="Download for Android">Tải cho Android</small>Google Play ↗</a>
+  </div>
+  <p><small data-en="I also build custom web apps. Got a rough idea? Tell me, we'll figure it out together.">Mình cũng làm web app theo nhu cầu riêng. Có ý tưởng còn dang dở? Cứ kể, mình cùng gỡ.</small></p>
+</section>
+
+<section id="events" data-bg="#c2503a" data-fg="#fff3e6">
+  <span class="time" data-en="Sunset">Hoàng hôn</span>
+  <h2 data-en="Put a record on.">Đặt một chiếc đĩa lên.</h2>
+  <p data-en="With the 22 Entertainment crew, I help bring music and people together in Ham Tien, Mui Ne.">Cùng anh em 22 Entertainment, mình góp tay đưa âm nhạc và mọi người lại gần nhau ở Hàm Tiến, Mũi Né.</p>
+  <button id="disc" aria-pressed="false" aria-label="Quay đĩa / Spin"></button>
+  <a class="btn" href="https://22ent.vercel.app" target="_blank" rel="noopener">22ent.vercel.app ↗</a>
+</section>
+
+<section id="fnb" data-bg="#122419" data-fg="#f1e6cc">
+  <span class="time" data-en="Night">Về đêm</span>
+  <h2 data-en="A cocktail, and a quiet corner.">Một ly cocktail, một góc đủ riêng.</h2>
+  <p data-en="Come to The Core for the cocktails, and stay for a place discreet enough to talk business, or simply share the stories of your life. Polite, private, yet warm and sweet.">Mời bạn ghé The Core, không chỉ để uống cocktail. Đây còn là nơi đủ kín đáo để bàn công việc, hay đơn giản là kể nhau nghe chuyện đời của mỗi người. Lịch sự, riêng tư mà vẫn ấm cúng và ngọt ngào.</p>
+  <p><small data-en="The little door is next to ne'hub. Knock three times.">Cánh cửa nhỏ nằm cạnh ne'hub. Gõ ba cái nhé.</small></p>
+  <button id="door" aria-live="polite">cốc cốc</button>
+  <div id="inside" hidden>
+    <p data-en="Welcome in. The Core opens 20:00 to 02:00.">Mời vào. The Core mở từ 20:00 đến 02:00.</p>
+  </div>
+  <div class="row">
+    <a class="btn" href="https://the-core-speakeasy.vercel.app" target="_blank" rel="noopener">The Core ↗</a>
+  </div>
+</section>
+
+<section id="bye" data-bg="#0d1024" data-fg="#e8e9fb">
+  <h2 data-en="That's a day. Thanks for coming along.">Hết một ngày. Cảm ơn bạn đã đi cùng.</h2>
+  <div class="note">
+    <strong>Vũ Đức Nghĩa</strong>
+    <span>Nathan Vu · Nate</span>
+    <span data-en="Born 30 November 1997, Vietnam">Sinh ngày 30/11/1997, người Việt Nam</span>
+    <span data-en="Still learning, happy to meet you.">Vẫn đang học thêm mỗi ngày. Rất vui được gặp bạn.</span>
+  </div>
+  <div class="row">
+    <a class="btn" href="https://zalo.me/0358913420" target="_blank" rel="noopener">Zalo 0358 913 420</a>
+    <a class="btn" href="https://www.facebook.com/nhong.13" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</section>
+</main>
+
+<nav id="sky"><div>
+  <a href="#hello"><b>👋</b><span data-en="Hello">Chào</span></a>
+  <a href="#fitness"><b>🌤️</b>NVP</a>
+  <a href="#nehub"><b>☀️</b>ne'hub</a>
+  <a href="#app"><b>📱</b>Apps</a>
+  <a href="#events"><b>🌇</b>Events</a>
+  <a href="#fnb"><b>🌙</b>The Core</a>
+  <a href="#bye"><b>✨</b><span data-en="Contact">Liên hệ</span></a>
+</div></nav>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang='vi';
+$$('[data-en]').forEach(e=>e.dataset.vi=e.textContent);
+$('#lang').onclick=()=>{
+  lang=lang==='vi'?'en':'vi';document.documentElement.lang=lang;
+  $$('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);
+  $('#lang').textContent=lang==='vi'?'EN':'VI';
+};
+function sky(){
+  const s=$$('section').filter(x=>x.getBoundingClientRect().top<innerHeight/2).pop()||$('#hello');
+  document.documentElement.style.setProperty('--bg',s.dataset.bg);
+  document.documentElement.style.setProperty('--fg',s.dataset.fg);
+  $$('#sky a').forEach(a=>a.classList.toggle('on',a.hash==='#'+s.id));
+}
+addEventListener('scroll',sky,{passive:true});sky();
+for(const id of ['breath','disc']) $('#'+id).onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.classList.toggle('on'));
+let k=0;
+$('#door').onclick=()=>{
+  const d=$('#door');if(k>=3)return;
+  d.classList.remove('knock');void d.offsetWidth;d.classList.add('knock');
+  d.textContent='cốc '.repeat(++k).trim();
+  if(k===3){d.classList.add('open');d.textContent='🥃';$('#inside').hidden=false;}
+};
+</script>
+</body>
+</html>
